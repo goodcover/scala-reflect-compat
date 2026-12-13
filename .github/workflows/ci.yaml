@@ -32,7 +32,7 @@ jobs:
             | gzip -d > "${RUNNER_TEMP}/cs"
           chmod +x "${RUNNER_TEMP}/cs"
           echo "${RUNNER_TEMP}" >> "$GITHUB_PATH"
-          cs --version
+          "${RUNNER_TEMP}/cs" --version
 
       - name: Build, test, and stage Maven payload
         env:
