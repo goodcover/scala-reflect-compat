@@ -1,0 +1,5 @@
+dist/
+.direnv/
+__pycache__/
+*.pyc
+.DS_Store

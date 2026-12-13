@@ -1,0 +1,9 @@
+Goodcover scala-reflect-compat
+Copyright 2026 Goodcover, Inc.
+
+This product repackages and patches `org.scala-lang:scala-reflect` and bundles
+Scala 2.13 standard library `@ScalaSignature` pickles from `org.scala-lang:scala-library`:
+  Copyright EPFL and Lightbend, Inc. (Apache-2.0)
+
+The `JavaMirrors.scala` pure-Scala-3 classpath compatibility hunks are adapted from
+`dotty-staging/dotty` commit `0234b951` (tracking `scala/scala3#25896`, Apache-2.0).
