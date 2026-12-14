@@ -8,7 +8,7 @@ ARTIFACTS="${1:?usage: prepare-publish.sh <artifact directory>}"
 [[ "$(git rev-parse HEAD)" == "$REVISION" ]] || exit 2
 
 if [[ "$EVENT_TYPE" == push ]]; then
-  [[ "$TARGET_BRANCH" == main || "$TARGET_BRANCH" == refs/heads/main ]] || exit 2
+  [[ "$TARGET_BRANCH" == master || "$TARGET_BRANCH" == refs/heads/master ]] || exit 2
 elif [[ "$EVENT_TYPE" != pull_request && "$EVENT_TYPE" != manual-snapshot ]]; then
   exit 2
 fi

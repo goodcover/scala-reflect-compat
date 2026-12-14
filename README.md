@@ -41,18 +41,18 @@ Artifact coordinates:
 
 Consumers must exclude `org.scala-lang:scala-reflect` so only one copy is on the classpath. Spark container images must replace Spark's bundled `scala-reflect-2.13.*.jar` (and `scala-library-2.13.*.jar` with `scala-library-3.9.0.jar`).
 
-Pushes to `main` automatically build, test, verify checksums, and publish via GitHub Actions using repository secrets (`REPOSITORY_URL_SNAPSHOT`, `REPOSITORY_USERNAME`, `REPOSITORY_PASSWORD`). Pull requests run the same build and tests without access to publishing secrets.
+Pushes to `master` automatically build, test, verify checksums, and publish via GitHub Actions using repository secrets (`REPOSITORY_URL_SNAPSHOT`, `REPOSITORY_USERNAME`, `REPOSITORY_PASSWORD`). Pull requests run the same build and tests without access to publishing secrets.
 
 To build, test, and stage a verified publication payload locally:
 
 ```sh
-REVISION=$(git rev-parse HEAD) EVENT_TYPE=pull_request TARGET_BRANCH=main \
+REVISION=$(git rev-parse HEAD) EVENT_TYPE=pull_request TARGET_BRANCH=master \
   ./scripts/prepare-publish.sh /tmp/scala-reflect-artifacts
 ```
 
 To publish manually (supplying `REPOSITORY_URL_SNAPSHOT`, `REPOSITORY_USERNAME`, and `REPOSITORY_PASSWORD` via environment):
 
 ```sh
-REVISION=$(git rev-parse HEAD) EVENT_TYPE=push TARGET_BRANCH=main \
+REVISION=$(git rev-parse HEAD) EVENT_TYPE=push TARGET_BRANCH=master \
   python3 scripts/publish.py /tmp/scala-reflect-artifacts --publish
 ```

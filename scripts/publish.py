@@ -148,8 +148,8 @@ def main():
             raise ValueError("Candidate publication requires a commit-specific snapshot version")
         publish(args.artifacts, files)
     elif args.publish:
-        if os.environ["EVENT_TYPE"] != "push" or os.environ["TARGET_BRANCH"] not in ("main", "refs/heads/main"):
-            raise ValueError("Publication requires a main push")
+        if os.environ["EVENT_TYPE"] != "push" or os.environ["TARGET_BRANCH"] not in ("master", "refs/heads/master"):
+            raise ValueError("Publication requires a master push")
         publish(args.artifacts, files)
 
 

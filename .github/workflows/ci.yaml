@@ -2,9 +2,9 @@ name: CI
 
 on:
   pull_request:
-    branches: [main]
+    branches: [master]
   push:
-    branches: [main]
+    branches: [master]
 
 permissions:
   contents: read
@@ -42,7 +42,7 @@ jobs:
         run: ./scripts/prepare-publish.sh "${{ runner.temp }}/scala-reflect-artifacts"
 
       - name: Upload staged artifacts
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
         uses: actions/upload-artifact@v4
         with:
           name: scala-reflect-artifacts
